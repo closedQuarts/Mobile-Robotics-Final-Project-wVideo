@@ -1,0 +1,61 @@
+<launch>
+
+  <!-- Load turtlebot3_world.launch -->
+  <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_world.launch" />
+
+  <!-- ROBOT 1 -->
+  <group ns="robot_1">
+    <param name="robot_description"
+           command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro'" />
+    <param name="tf_prefix" value="robot_1"/>
+
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_tb3_1"
+          args="-urdf -model tb3_1 -param robot_description -x 0 -y 0 -z 0" />
+
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_publisher"/>
+
+    <node pkg="beginner_tutorials" type="CornerFollower.py"
+          name="corner_follower" output="screen"/>
+
+    <node pkg="beginner_tutorials" type="robot1_tf_broadcaster.py"
+          name="robot1_tf_broadcaster" output="screen"/>
+  </group>
+
+  <!-- ROBOT 2 -->
+  <group ns="robot_2">
+    <param name="robot_description"
+           command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro'" />
+    <param name="tf_prefix" value="robot_2"/>
+
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_tb3_2"
+          args="-urdf -model tb3_2 -param robot_description -x 2 -y 0 -z 0" />
+
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_publisher"/>
+
+    <node pkg="beginner_tutorials" type="robot2_tf_broadcaster.py"
+          name="robot2_tf_broadcaster" output="screen"/>
+
+    <node pkg="beginner_tutorials" type="robot2_tf_follower.py"
+          name="robot2_tf_follower" output="screen"/>
+  </group>
+
+  <!-- ROBOT 3 -->
+  <group ns="robot_3">
+    <param name="robot_description"
+           command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro'" />
+    <param name="tf_prefix" value="robot_3"/>
+
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_tb3_3"
+          args="-urdf -model tb3_3 -param robot_description -x 0 -y 2 -z 0" />
+
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_publisher"/>
+
+    <node pkg="beginner_tutorials" type="robot3_tf_broadcaster.py"
+          name="robot3_tf_broadcaster" output="screen"/>
+
+    <node pkg="beginner_tutorials" type="robot3_tf_follower.py"
+          name="robot3_tf_follower" output="screen"/>
+  </group>
+
+</launch>
+

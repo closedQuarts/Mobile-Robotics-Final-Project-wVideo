@@ -1,0 +1,34 @@
+<launch>
+
+    <!-- GAZEBO EMPTY WORLD -->
+    <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_empty_world.launch" />
+
+    <!-- robot_1 spawn -->
+    <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro'" />
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_robot1"
+          args="-urdf -model robot_1 -param robot_description -x -3 -y 0 -z 0" output="screen"/>
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" output="screen"/>
+
+    <!-- robot_2 spawn -->
+    <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro'" />
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_robot2"
+          args="-urdf -model robot_2 -param robot_description -x 0 -y 0 -z 0" output="screen"/>
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher_2" output="screen"/>
+
+    <!-- robot_3 spawn -->
+    <param name="robot_description" command="$(find xacro)/xacro '$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro'" />
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_robot3"
+          args="-urdf -model robot_3 -param robot_description -x 3 -y 0 -z 0" output="screen"/>
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher_3" output="screen"/>
+
+    <!-- robot1 hareket ettir -->
+    <node pkg="beginner_tutorials" type="robot1_mover.py" name="robot1_mover" output="screen" />
+
+    <!-- robot2 follower -->
+    <node pkg="beginner_tutorials" type="robot2_tf_follower.py" name="robot2_tf_follower" output="screen" respawn="true" respawn_delay="5"/>
+
+    <!-- robot3 follower -->
+    <node pkg="beginner_tutorials" type="robot3_tf_follower.py" name="robot3_tf_follower" output="screen" respawn="true" respawn_delay="5"/>
+
+</launch>
+

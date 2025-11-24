@@ -1,0 +1,6 @@
+int64 robotId
+int64 awardLimit
+---
+geometry_msgs/Twist speed
+int64 awardCount
+
